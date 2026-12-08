@@ -39,14 +39,9 @@ button, .button { background-color: #ff914d !important; color: #ffffff !importan
 <p>Nos vemos em breve :)</p>
 <p><strong>Agenda aberta para projetos com início no ano que vem.</strong> Meus projetos são de P&amp;D, e um projeto completo, com todas as etapas dos serviços, pode durar até 1 ano. Vou avaliar cada proposta e entrar em contato com os projetos selecionados para o próximo ano.</p>
 <p>Este é o formulário de <strong>Desenvolvimento de Projeto</strong>. Para mentoria / consultoria, use o <a href="mentoria.html" target="_blank">formulário de Mentoria</a>.</p>
-<p>Ao enviar, suas respostas vão por e-mail para a equipe do Projetos by Sarah. Você não precisa abrir o WhatsApp para enviar.</p>
+<p>Ao enviar, suas respostas são registradas com segurança no Google Forms da equipe do Projetos by Sarah. Você não precisa abrir o WhatsApp para enviar.</p>
 
-<form id="form-orcamento" action="https://formsubmit.co/projetosbysarah@gmail.com" method="POST">
-<input type="hidden" name="_subject" value="Novo orçamento de projeto — Projetos by Sarah" />
-<input type="hidden" name="_template" value="table" />
-<input type="hidden" name="_captcha" value="false" />
-<input type="hidden" name="_cc" value="ramossarah432@gmail.com" />
-<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+<form id="form-orcamento" action="https://docs.google.com/forms/d/e/1FAIpQLSeZX5-uDHIV7GwSh3xRIcIGS-43l5N_z0_ZY8RW4lTuYEm_RA/formResponse" method="POST">
 <fieldset>
 <legend>Seus dados</legend>
 <label for="q01">Qual é o seu nome?</label>
@@ -173,6 +168,38 @@ button, .button { background-color: #ff914d !important; color: #ffffff !importan
 <div id="resumo"></div>
 
 <script>
+var GOOGLE_FORM_ENTRIES = {
+  "Qual é o seu nome?": "1395609943",
+  "Qual é o seu número de WhatsApp para contato?": "913879652",
+  "Qual é o seu e-mail?": "394730751",
+  "Qual é o nome ou o @ da sua marca ou empresa?": "890370785",
+  "Qual é o segmento do seu negócio?": "1235077876",
+  "Em qual perfil você se encaixa hoje?": "1520979688",
+  "Há quanto tempo a sua empresa está no mercado?": "607467934",
+  "Conte um pouco sobre a sua empresa. O que ela faz, quem ela atende, qual necessidade ela resolve, e qual é o seu diferencial?": "1818739520",
+  "Fale um pouco mais sobre o seu projeto": "1940570253",
+  "Qual é o estágio atual do seu projeto?": "697315750",
+  "O que você espera alcançar ao contratar o meu desenvolvimento de projetos?": "1737126897",
+  "Quais etapas do desenvolvimento você vai precisar?": "1342972379",
+  "Quais são as principais funcionalidades que serão indispensáveis para a primeira versão?": "1280154711",
+  "Quem fornecerá os materiais-base (ex. Esquemático, BOMs, Gerbers, etc.)": "479300323",
+  "Você precisa que o projeto comece...": "1578884029",
+  "Você precisa que o projeto seja finalizado...": "962367891",
+  "Existe algum evento, data comemorativa ou compromisso comercial que dite o prazo final deste projeto": "1835129231",
+  "Qual é o orçamento aproximado que você teria disponível para o projeto?": "915442931",
+  "Nós criaremos um grupo de WhatsApp com a equipe do Projetos by Sarah, você e quem mais estiver envolvido com o projeto por parte da empresa contratante. Nesse grupo, você poderá tirar dúvidas, acompanhar o andamento do projeto e se comunicar conosco.": "1586754469",
+  "A nossa comunicação vai acontecer EXCLUSIVAMENTE NO GRUPO. Não vou responder no privado, para que todos possam ter acesso às mensagens.": "791172598",
+  "Nós temos um número de alterações específico para cada etapa de nossos projetos, e caso haja a necessidade de irmos além do número estipulado, haverá cobrança de um valor a ser acertado em contrato. Por isso precisamos de sua máxima assertividade para que possamos entregar um projeto 100% eficaz.": "1230515928",
+  "Qual forma de pagamento fica melhor para você?": "558016725",
+  "Nosso atendimento é 100% on-line. Caso você deseje um atendimento presencial (Londrina, Rolândia, Ibiporã ou proximidades), o custo de transporte será a seu encargo.": "1484825223",
+  "Você tem alguma dúvida?": "876788409",
+  "Fale um pouco mais sobre o seu projeto (Desenvolvimento)": "1940570253",
+  "Grupo de WhatsApp": "1586754469",
+  "Comunicação exclusivamente no grupo": "791172598",
+  "Número de alterações por etapa": "1230515928",
+  "Atendimento 100% on-line": "1484825223",
+  "Quem fornecerá os materiais-base?": "479300323"
+};
 document.getElementById('form-orcamento').addEventListener('submit', function(e){
   e.preventDefault();
   var form = e.target;
@@ -180,14 +207,20 @@ document.getElementById('form-orcamento').addEventListener('submit', function(e)
   var resumo = document.getElementById('resumo');
   botao.disabled = true;
   botao.textContent = 'Enviando...';
-  fetch('https://formsubmit.co/ajax/projetosbysarah@gmail.com', {
+  var dados = new FormData(form);
+  var corpo = new URLSearchParams();
+  dados.forEach(function(valor, chave){
+    var entry = GOOGLE_FORM_ENTRIES[chave];
+    if (entry) corpo.append('entry.' + entry, valor);
+  });
+  fetch('https://docs.google.com/forms/d/e/1FAIpQLSeZX5-uDHIV7GwSh3xRIcIGS-43l5N_z0_ZY8RW4lTuYEm_RA/formResponse', {
     method: 'POST',
-    headers: { 'Accept': 'application/json' },
-    body: new FormData(form)
-  }).then(function(resposta){
-    if (!resposta.ok) throw new Error('Falha no envio');
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: corpo.toString()
+  }).then(function(){
     resumo.style.display = 'block';
-    resumo.textContent = 'Obrigado! Suas respostas foram enviadas por e-mail para a equipe do Projetos by Sarah. Em breve entraremos em contato.';
+    resumo.textContent = 'Obrigado! Suas respostas foram enviadas e registradas. Em breve entraremos em contato.';
     resumo.scrollIntoView();
     form.reset();
   }).catch(function(){

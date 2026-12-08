@@ -39,14 +39,9 @@ button, .button { background-color: #ff914d !important; color: #ffffff !importan
 <p>Nos vemos em breve :)</p>
 <p><strong>Agenda aberta para projetos com início no ano que vem.</strong> Meus projetos são de P&amp;D, e um projeto completo, com todas as etapas dos serviços, pode durar até 1 ano. Vou avaliar cada proposta e entrar em contato com os projetos selecionados para o próximo ano.</p>
 <p>Este é o formulário de <strong>Mentoria Online / Consultoria de Projeto</strong>. Para desenvolvimento de um projeto completo, use o <a href="orcamento.html" target="_blank">formulário de Orçamento de Projeto</a>.</p>
-<p>Ao enviar, suas respostas vão por e-mail para a equipe do Projetos by Sarah. Você não precisa abrir o WhatsApp para enviar.</p>
+<p>Ao enviar, suas respostas são registradas com segurança no Google Forms da equipe do Projetos by Sarah. Você não precisa abrir o WhatsApp para enviar.</p>
 
-<form id="form-mentoria" action="https://formsubmit.co/projetosbysarah@gmail.com" method="POST">
-<input type="hidden" name="_subject" value="Nova mentoria / consultoria — Projetos by Sarah" />
-<input type="hidden" name="_template" value="table" />
-<input type="hidden" name="_captcha" value="false" />
-<input type="hidden" name="_cc" value="ramossarah432@gmail.com" />
-<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+<form id="form-mentoria" action="https://docs.google.com/forms/d/e/1FAIpQLSfVafifKX_1vpN2a2x_fITrbbuOZ2_9D1VyXRolkYXcSR4yeA/formResponse" method="POST">
 <fieldset>
 <legend>Seus dados</legend>
 <label for="q01">Qual é o seu nome?</label>
@@ -145,6 +140,32 @@ button, .button { background-color: #ff914d !important; color: #ffffff !importan
 <div id="resumo"></div>
 
 <script>
+var GOOGLE_FORM_ENTRIES = {
+  "Qual é o seu nome?": "1224321097",
+  "Qual é o seu número de WhatsApp para contato?": "1278433705",
+  "Qual é o seu e-mail?": "1858143056",
+  "Qual é o nome ou o @ da sua marca ou empresa?": "2015393688",
+  "Qual é o segmento do seu negócio?": "1637084442",
+  "Em qual perfil você se encaixa hoje?": "567150691",
+  "Há quanto tempo a sua empresa está no mercado?": "1668332952",
+  "Conte um pouco sobre a sua empresa. O que ela faz, quem ela atende, qual necessidade ela resolve, e qual é o seu diferencial?": "774263394",
+  "Fale um pouco mais sobre o seu projeto": "1486184758",
+  "O que você espera alcançar ao contratar uma consultoria comigo?": "528840799",
+  "Você teria interesse na consultoria de forma...": "529520966",
+  "Qual é o orçamento aproximado que você teria disponível para a consultoria?": "401385697",
+  "Caso a contratação ocorra, em quanto tempo você gostaria de iniciar a sua consultoria?": "742515851",
+  "Nós criaremos um grupo de WhatsApp com a equipe do Projetos by Sarah, você e quem mais estiver envolvido com o projeto por parte da empresa contratante. Nesse grupo, você poderá tirar dúvidas, acompanhar o andamento do projeto e se comunicar conosco.": "2097750968",
+  "A nossa comunicação vai acontecer EXCLUSIVAMENTE NO GRUPO. Não vou responder no privado, para que todos possam ter acesso às mensagens.": "527770563",
+  "Nós temos um número de alterações específico para cada etapa de nossos projetos, e caso haja a necessidade de irmos além do número estipulado, haverá cobrança de um valor a ser acertado em contrato. Por isso precisamos de sua máxima assertividade para que possamos entregar um projeto 100% eficaz.": "626226672",
+  "Qual forma de pagamento fica melhor para você?": "1257772237",
+  "Nosso atendimento é 100% on-line. Caso você deseje um atendimento presencial (Londrina, Rolândia, Ibiporã ou proximidades), o custo de transporte será a seu encargo.": "2100796610",
+  "Você tem alguma dúvida?": "866274606",
+  "Fale um pouco mais sobre o seu projeto (Consultoria)": "1486184758",
+  "Grupo de WhatsApp": "2097750968",
+  "Comunicação exclusivamente no grupo": "527770563",
+  "Número de alterações por etapa": "626226672",
+  "Atendimento 100% on-line": "2100796610"
+};
 document.getElementById('form-mentoria').addEventListener('submit', function(e){
   e.preventDefault();
   var form = e.target;
@@ -152,14 +173,20 @@ document.getElementById('form-mentoria').addEventListener('submit', function(e){
   var resumo = document.getElementById('resumo');
   botao.disabled = true;
   botao.textContent = 'Enviando...';
-  fetch('https://formsubmit.co/ajax/projetosbysarah@gmail.com', {
+  var dados = new FormData(form);
+  var corpo = new URLSearchParams();
+  dados.forEach(function(valor, chave){
+    var entry = GOOGLE_FORM_ENTRIES[chave];
+    if (entry) corpo.append('entry.' + entry, valor);
+  });
+  fetch('https://docs.google.com/forms/d/e/1FAIpQLSfVafifKX_1vpN2a2x_fITrbbuOZ2_9D1VyXRolkYXcSR4yeA/formResponse', {
     method: 'POST',
-    headers: { 'Accept': 'application/json' },
-    body: new FormData(form)
-  }).then(function(resposta){
-    if (!resposta.ok) throw new Error('Falha no envio');
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: corpo.toString()
+  }).then(function(){
     resumo.style.display = 'block';
-    resumo.textContent = 'Obrigado! Suas respostas foram enviadas por e-mail para a equipe do Projetos by Sarah. Em breve entraremos em contato.';
+    resumo.textContent = 'Obrigado! Suas respostas foram enviadas e registradas. Em breve entraremos em contato.';
     resumo.scrollIntoView();
     form.reset();
   }).catch(function(){
