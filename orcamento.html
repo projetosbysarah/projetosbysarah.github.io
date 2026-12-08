@@ -1,0 +1,220 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<title>Vamos conversar? — Projetos by Sarah</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+<link rel="stylesheet" href="assets/css/main.css" />
+<style>
+body { max-width: 900px; margin: 0 auto; padding: 2em 1.5em; }
+h1, h2 { color: #ff914d !important; }
+fieldset { border: 2px solid #ff914d; border-radius: 12px; padding: 1.5em; margin-bottom: 2em; }
+legend { color: #ff914d; font-weight: 700; padding: 0 0.5em; }
+label { display: block; font-weight: 700; margin: 1.2em 0 0.4em; }
+input[type="text"], input[type="email"], input[type="tel"], textarea, select { width: 100%; box-sizing: border-box; padding: 0.7em; border: 1px solid #ccc; border-radius: 8px; }
+textarea { min-height: 100px; }
+.radio-group label, .checkbox-group label { font-weight: 400; margin: 0.3em 0; }
+button, .button { background-color: #ff914d !important; color: #ffffff !important; border: 2px solid #ff914d !important; border-radius: 12px; padding: 0.8em 1.5em; font-weight: bold; cursor: pointer; }
+#resumo { display: none; background: #fff3ec; border: 2px solid #ff914d; border-radius: 12px; padding: 1.5em; margin-top: 2em; white-space: pre-wrap; }
+.hidden { display: none; }
+</style>
+</head>
+<body>
+<h1>Vamos conversar?</h1>
+<p>Oi, tudo bem? Aqui é a Sarah, do Projetos By Sarah 🤖</p>
+<p>Estou animada pra te conhecer! Deixei aqui algumas perguntas para que eu possa entender suas ideias, e assim, elaborar o melhor orçamento para você!</p>
+<p>O formulário leva menos de 5 minutos pra preencher, e vai ser muito útil para o andamento da nossa conversa!</p>
+<p>Logo entramos em contato pelo whatsapp, beleza?</p>
+<p>Nos vemos em breve :)</p>
+<p>@sarah.rsantos</p>
+<p><strong>Agenda aberta para projetos com início no ano que vem.</strong> Meus projetos são de P&amp;D, e um projeto completo, com todas as etapas dos serviços, pode durar até 1 ano. Vou avaliar cada proposta e entrar em contato com os projetos selecionados para o próximo ano.</p>
+<p>Ao enviar, suas respostas vão para o meu WhatsApp.</p>
+
+<form id="form-orcamento">
+<fieldset>
+<legend>Vamos conversar?</legend>
+<label for="q01">Qual é o seu nome?</label>
+<input type="text" id="q01" name="Qual é o seu nome?" />
+<label for="q02">Qual é o seu número de Whatspp para contato?</label>
+<input type="tel" id="q02" name="Qual é o seu número de Whatspp para contato?" />
+<label for="q03">Qual é o seu e-mail?</label>
+<input type="email" id="q03" name="Qual é o seu e-mail?" />
+<label for="q04">Qual é o nome ou o @ da sua marca ou empresa?</label>
+<input type="text" id="q04" name="Qual é o nome ou o @ da sua marca ou empresa?" />
+<label for="q05">Qual é o segmento do seu negócio?</label>
+<input type="text" id="q05" name="Qual é o segmento do seu negócio?" />
+<label>Em qual perfil você se encaixa hoje?</label>
+<div class="radio-group">
+<label><input type="radio" name="Em qual perfil você se encaixa hoje?" value="Pessoa Física (Sem CNPJ)" /> Pessoa Física (Sem CNPJ)</label>
+<label><input type="radio" name="Em qual perfil você se encaixa hoje?" value="Microempreendedor Individual (MEI)" /> Microempreendedor Individual (MEI)</label>
+<label><input type="radio" name="Em qual perfil você se encaixa hoje?" value="Microempresa (ME)" /> Microempresa (ME)</label>
+<label><input type="radio" name="Em qual perfil você se encaixa hoje?" value="Empresa de pequeno porte (EPP)" /> Empresa de pequeno porte (EPP)</label>
+<label><input type="radio" name="Em qual perfil você se encaixa hoje?" value="Grande empresa" /> Grande empresa</label>
+</div>
+<label>Há quanto tempo a sua empresa está no mercado?</label>
+<div class="radio-group">
+<label><input type="radio" name="Há quanto tempo a sua empresa está no mercado?" value="Ainda não comecei" /> Ainda não comecei</label>
+<label><input type="radio" name="Há quanto tempo a sua empresa está no mercado?" value="Entre 1 mês - 1 ano" /> Entre 1 mês - 1 ano</label>
+<label><input type="radio" name="Há quanto tempo a sua empresa está no mercado?" value="Entre 1 ano e 3 anos" /> Entre 1 ano e 3 anos</label>
+<label><input type="radio" name="Há quanto tempo a sua empresa está no mercado?" value="4 anos ou mais" /> 4 anos ou mais</label>
+</div>
+<label for="q08">Conte um pouco sobre a sua empresa. O que ela faz, quem ela atende, qual necessidade ela resolve, e qual é o seu diferencial?</label>
+<textarea id="q08" name="Conte um pouco sobre a sua empresa. O que ela faz, quem ela atende, qual necessidade ela resolve, e qual é o seu diferencial?"></textarea>
+<label>Qual produto você busca?</label>
+<div class="radio-group">
+<label><input type="radio" name="Qual produto você busca?" value="Consultoria de Projeto" /> Consultoria de Projeto</label>
+<label><input type="radio" name="Qual produto você busca?" value="Desenvolvimento de Projeto" /> Desenvolvimento de Projeto</label>
+</div>
+</fieldset>
+
+<fieldset id="secao-consultoria" class="hidden">
+<legend>Consultoria de Projeto</legend>
+<label for="q10">Fale um pouco mais sobre o seu projeto</label>
+<textarea id="q10" name="Fale um pouco mais sobre o seu projeto (Consultoria)"></textarea>
+<label for="q11">O que você espera alcançar ao contratar uma consultoria comigo?</label>
+<textarea id="q11" name="O que você espera alcançar ao contratar uma consultoria comigo?"></textarea>
+<label>Você teria interesse na consultoria de forma...</label>
+<div class="radio-group">
+<label><input type="radio" name="Você teria interesse na consultoria de forma..." value="Mensal" /> Mensal</label>
+<label><input type="radio" name="Você teria interesse na consultoria de forma..." value="Quinzenal" /> Quinzenal</label>
+<label><input type="radio" name="Você teria interesse na consultoria de forma..." value="Única" /> Única</label>
+</div>
+<label>Qual é o orçamento aproximado que você teria disponível para a consultoria?</label>
+<div class="radio-group">
+<label><input type="radio" name="Qual é o orçamento aproximado que você teria disponível para a consultoria?" value="Menos de R$500" /> Menos de R$500</label>
+<label><input type="radio" name="Qual é o orçamento aproximado que você teria disponível para a consultoria?" value="R$500-1000" /> R$500-1000</label>
+<label><input type="radio" name="Qual é o orçamento aproximado que você teria disponível para a consultoria?" value="Acima de R$1000" /> Acima de R$1000</label>
+</div>
+<label>Caso a contratação ocorra, em quanto tempo você gostaria de iniciar a sua consultoria?</label>
+<div class="radio-group">
+<label><input type="radio" name="Caso a contratação ocorra, em quanto tempo você gostaria de iniciar a sua consultoria?" value="Assim que possível" /> Assim que possível</label>
+<label><input type="radio" name="Caso a contratação ocorra, em quanto tempo você gostaria de iniciar a sua consultoria?" value="Em 1 semana" /> Em 1 semana</label>
+<label><input type="radio" name="Caso a contratação ocorra, em quanto tempo você gostaria de iniciar a sua consultoria?" value="Em 15 dias" /> Em 15 dias</label>
+<label><input type="radio" name="Caso a contratação ocorra, em quanto tempo você gostaria de iniciar a sua consultoria?" value="Estou apenas pesquisando preços" /> Estou apenas pesquisando preços</label>
+</div>
+</fieldset>
+
+<fieldset id="secao-desenvolvimento" class="hidden">
+<legend>Desenvolvimento de Projeto</legend>
+<label for="q15">Fale um pouco mais sobre o seu projeto</label>
+<textarea id="q15" name="Fale um pouco mais sobre o seu projeto (Desenvolvimento)"></textarea>
+<label>Qual é o estágio atual do seu projeto?</label>
+<div class="radio-group">
+<label><input type="radio" name="Qual é o estágio atual do seu projeto?" value="Está no zero, ainda estou iniciando" /> Está no zero, ainda estou iniciando</label>
+<label><input type="radio" name="Qual é o estágio atual do seu projeto?" value="Já fiz protótipos e estou buscando melhorias" /> Já fiz protótipos e estou buscando melhorias</label>
+<label><input type="radio" name="Qual é o estágio atual do seu projeto?" value="Já tenho várias versões, mas busco uma versão mais otimizada" /> Já tenho várias versões, mas busco uma versão mais otimizada</label>
+</div>
+<label for="q17">O que você espera alcançar ao contratar o meu desenvolvimento de projetos?</label>
+<textarea id="q17" name="O que você espera alcançar ao contratar o meu desenvolvimento de projetos?"></textarea>
+<label>Quais etapas do desenvolvimento você vai precisar?</label>
+<div class="checkbox-group">
+<label><input type="checkbox" name="Quais etapas do desenvolvimento você vai precisar?" value="Esquemático" /> Esquemático</label>
+<label><input type="checkbox" name="Quais etapas do desenvolvimento você vai precisar?" value="Design de PCB" /> Design de PCB</label>
+<label><input type="checkbox" name="Quais etapas do desenvolvimento você vai precisar?" value="Montagem de Protótipo" /> Montagem de Protótipo</label>
+<label><input type="checkbox" name="Quais etapas do desenvolvimento você vai precisar?" value="Programação de Microcontrolador" /> Programação de Microcontrolador</label>
+<label><input type="checkbox" name="Quais etapas do desenvolvimento você vai precisar?" value="App pra aquisição de dados" /> App pra aquisição de dados</label>
+<label><input type="checkbox" name="Quais etapas do desenvolvimento você vai precisar?" value="Modelagem 3D" /> Modelagem 3D</label>
+<label><input type="checkbox" name="Quais etapas do desenvolvimento você vai precisar?" value="Todas as etapas anteriores" /> Todas as etapas anteriores</label>
+</div>
+<label for="q19">Quais são as principais funcionalidades que serão indispensáveis para a primeira versão?</label>
+<textarea id="q19" name="Quais são as principais funcionalidades que serão indispensáveis para a primeira versão?"></textarea>
+<label>Quem fornecerá os materiais-base (ex. Esquemático, BOMs, Gerbers, etc.)</label>
+<div class="radio-group">
+<label><input type="radio" name="Quem fornecerá os materiais-base?" value="Eu tenho os materiais" /> Eu tenho os materiais</label>
+<label><input type="radio" name="Quem fornecerá os materiais-base?" value="A Sarah irá fornecer os materiais" /> A Sarah irá fornecer os materiais</label>
+</div>
+<label>Você precisa que o projeto comece...</label>
+<div class="radio-group">
+<label><input type="radio" name="Você precisa que o projeto comece..." value="Assim que possível" /> Assim que possível</label>
+<label><input type="radio" name="Você precisa que o projeto comece..." value="Em 1 semana" /> Em 1 semana</label>
+<label><input type="radio" name="Você precisa que o projeto comece..." value="Em 15 dias" /> Em 15 dias</label>
+</div>
+<label>Você precisa que o projeto seja finalizado...</label>
+<div class="radio-group">
+<label><input type="radio" name="Você precisa que o projeto seja finalizado..." value="Em 1 a 2 meses" /> Em 1 a 2 meses</label>
+<label><input type="radio" name="Você precisa que o projeto seja finalizado..." value="Em 2 a 3 meses" /> Em 2 a 3 meses</label>
+<label><input type="radio" name="Você precisa que o projeto seja finalizado..." value="Não tenho um prazo pré-definido" /> Não tenho um prazo pré-definido</label>
+</div>
+<label for="q23">Existe algum evento, data comemorativa ou compromisso comercial que dite o prazo final deste projeto</label>
+<textarea id="q23" name="Existe algum evento, data comemorativa ou compromisso comercial que dite o prazo final deste projeto"></textarea>
+<label>Qual é o orçamento aproximado que você teria disponível para o projeto?</label>
+<div class="radio-group">
+<label><input type="radio" name="Qual é o orçamento aproximado que você teria disponível para o projeto?" value="Menos de R$500" /> Menos de R$500</label>
+<label><input type="radio" name="Qual é o orçamento aproximado que você teria disponível para o projeto?" value="R$500-2000" /> R$500-2000</label>
+<label><input type="radio" name="Qual é o orçamento aproximado que você teria disponível para o projeto?" value="R$2000-5000" /> R$2000-5000</label>
+<label><input type="radio" name="Qual é o orçamento aproximado que você teria disponível para o projeto?" value="R$5000-10000" /> R$5000-10000</label>
+<label><input type="radio" name="Qual é o orçamento aproximado que você teria disponível para o projeto?" value="Acima de R$10000" /> Acima de R$10000</label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Considerações Finais</legend>
+<p>Caso o nosso orçamento seja aprovado e iniciemos uma parceria, precisamos que você se atente a algumas considerações importantes.</p>
+<label>Nós criaremos um grupo de WhatsApp com a Sarah (a chefe), o Fernando (do financeiro), você e quem mais estiver envolvido com o projeto por parte da empresa contratante. Nesse grupo, você poderá tirar dúvidas, acompanhar o andamento do projeto e se comunicar conosco.</label>
+<div class="radio-group">
+<label><input type="radio" name="Grupo de WhatsApp" value="Estou de acordo" /> Estou de acordo</label>
+<label><input type="radio" name="Grupo de WhatsApp" value="Não estou de acordo" /> Não estou de acordo</label>
+</div>
+<label>A nossa comunicação vai acontecer EXCLUSIVAMENTE NO GRUPO. Não vou responder no privado, para que todos possam ter acesso às mensagens.</label>
+<div class="radio-group">
+<label><input type="radio" name="Comunicação exclusivamente no grupo" value="Estou de acordo" /> Estou de acordo</label>
+<label><input type="radio" name="Comunicação exclusivamente no grupo" value="Não estou de acordo" /> Não estou de acordo</label>
+</div>
+<label>Nós temos um número de alterações específico para cada etapa de nossos projetos, e caso haja a necessidade de irmos além do número estipulado, haverá cobrança de um valor a ser acertado em contrato. Por isso precisamos de sua máxima assertividade para que possamos entregar um projeto 100% eficaz.</label>
+<div class="radio-group">
+<label><input type="radio" name="Número de alterações por etapa" value="Estou de acordo" /> Estou de acordo</label>
+<label><input type="radio" name="Número de alterações por etapa" value="Não estou de acordo" /> Não estou de acordo</label>
+</div>
+<label>Qual forma de pagamento fica melhor para você?</label>
+<div class="radio-group">
+<label><input type="radio" name="Qual forma de pagamento fica melhor para você?" value="Pagamento por Etapas (30% na entrada, 40% na aprovação da PCB e 30% ao final)" /> Pagamento por Etapas (30% na entrada, 40% na aprovação da PCB e 30% ao final)</label>
+<label><input type="radio" name="Qual forma de pagamento fica melhor para você?" value="Boleto bancário (valor completo)" /> Boleto bancário (valor completo)</label>
+<label><input type="radio" name="Qual forma de pagamento fica melhor para você?" value="Cartão de Crédito (Você pode parcelar em até 12x, e as taxas serão a seu encargo)" /> Cartão de Crédito (Você pode parcelar em até 12x, e as taxas serão a seu encargo)</label>
+</div>
+<label>Nosso atendimento é 100% on-line. Caso você deseje um atendimento presencial (Londrina, Rolândia, Ibiporã ou proximidades), o custo de transporte será a seu encargo.</label>
+<div class="radio-group">
+<label><input type="radio" name="Atendimento 100% on-line" value="Estou de acordo" /> Estou de acordo</label>
+<label><input type="radio" name="Atendimento 100% on-line" value="Não estou de acordo" /> Não estou de acordo</label>
+</div>
+<label for="q30">Você tem alguma dúvida?</label>
+<input type="text" id="q30" name="Você tem alguma dúvida?" />
+</fieldset>
+
+<p>Em breve entraremos em contato, tudo bem?<br />Enquanto isso, segue a gente no Instagram!</p>
+<p>@sarah.rsantos</p>
+
+<button type="submit">Enviar</button>
+</form>
+
+<div id="resumo"></div>
+
+<script>
+// Número de WhatsApp da Sarah para receber as respostas do formulário.
+// Preencher com DDD + número, só dígitos, ex.: 5543999999999
+// Enquanto estiver vazio, o envio mostra o resumo para copiar.
+var WHATSAPP_NUMERO = '5543991698188';
+document.querySelectorAll('input[name="Qual produto você busca?"]').forEach(function(el){
+  el.addEventListener('change', function(){
+    document.getElementById('secao-consultoria').classList.toggle('hidden', el.value !== 'Consultoria de Projeto');
+    document.getElementById('secao-desenvolvimento').classList.toggle('hidden', el.value !== 'Desenvolvimento de Projeto');
+  });
+});
+document.getElementById('form-orcamento').addEventListener('submit', function(e){
+  e.preventDefault();
+  var dados = new FormData(e.target);
+  var linhas = [];
+  dados.forEach(function(valor, chave){ linhas.push(chave + ': ' + valor); });
+  var texto = 'Novo orçamento — Projetos by Sarah\n\n' + linhas.join('\n');
+  if (WHATSAPP_NUMERO) {
+    window.open('https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(texto), '_blank');
+  }
+  var resumo = document.getElementById('resumo');
+  resumo.style.display = 'block';
+  resumo.textContent = WHATSAPP_NUMERO
+    ? 'Obrigado! Suas respostas foram preparadas para enviar pelo WhatsApp.'
+    : 'Obrigado! Suas respostas:\n\n' + linhas.join('\n') + '\n\nO envio pelo WhatsApp ainda será ligado assim que o número for configurado.';
+  resumo.scrollIntoView();
+});
+</script>
+</body>
+</html>
