@@ -7,6 +7,9 @@
 <link rel="stylesheet" href="assets/css/main.css" />
 <style>
 body { max-width: 900px; margin: 0 auto; padding: 2em 1.5em; }
+.voltar { display: inline-block; margin-bottom: 1.5em; color: #ff914d; font-weight: 700; border-bottom: none; }
+.voltar:hover { color: #e06a1f; }
+form { background: #ffffff; border-radius: 16px; padding: 0.5em 0; }
 h1, h2 { color: #ff914d !important; }
 fieldset { border: 2px solid #ff914d; border-radius: 12px; padding: 1.5em; margin-bottom: 2em; }
 legend { color: #ff914d; font-weight: 700; padding: 0 0.5em; }
@@ -27,25 +30,24 @@ button, .button { background-color: #ff914d !important; color: #ffffff !importan
 </style>
 </head>
 <body>
+<a class="voltar" href="index.html">&larr; Voltar para o site</a>
 <h1>Vamos conversar?</h1>
 <p>Oi, tudo bem? Aqui é a Sarah, do Projetos By Sarah 🤖</p>
 <p>Estou animada pra te conhecer! Deixei aqui algumas perguntas para que eu possa entender suas ideias, e assim, elaborar o melhor orçamento para você!</p>
 <p>O formulário leva menos de 5 minutos pra preencher, e vai ser muito útil para o andamento da nossa conversa!</p>
 <p>Logo entramos em contato pelo whatsapp, beleza?</p>
 <p>Nos vemos em breve :)</p>
-<p>@sarah.rsantos</p>
 <p><strong>Agenda aberta para projetos com início no ano que vem.</strong> Meus projetos são de P&amp;D, e um projeto completo, com todas as etapas dos serviços, pode durar até 1 ano. Vou avaliar cada proposta e entrar em contato com os projetos selecionados para o próximo ano.</p>
-<p>Este é o formulário de <strong>Desenvolvimento de Projeto</strong>. Para mentoria / consultoria, use o <a href="mentoria.html" target="_blank">formulário de Mentoria</a>.</p>
 <p>Este é o formulário de <strong>Desenvolvimento de Projeto</strong>. Para mentoria / consultoria, use o <a href="mentoria.html" target="_blank">formulário de Mentoria</a>.</p>
 <p>Ao enviar, suas respostas vão para o meu WhatsApp.</p>
 
 <form id="form-orcamento">
 <fieldset>
-<legend>Vamos conversar?</legend>
+<legend>Seus dados</legend>
 <label for="q01">Qual é o seu nome?</label>
 <input type="text" id="q01" name="Qual é o seu nome?" />
-<label for="q02">Qual é o seu número de Whatspp para contato?</label>
-<input type="tel" id="q02" name="Qual é o seu número de Whatspp para contato?" />
+<label for="q02">Qual é o seu número de WhatsApp para contato?</label>
+<input type="tel" id="q02" name="Qual é o seu número de WhatsApp para contato?" />
 <label for="q03">Qual é o seu e-mail?</label>
 <input type="email" id="q03" name="Qual é o seu e-mail?" />
 <label for="q04">Qual é o nome ou o @ da sua marca ou empresa?</label>
@@ -127,7 +129,7 @@ button, .button { background-color: #ff914d !important; color: #ffffff !importan
 <fieldset>
 <legend>Considerações Finais</legend>
 <p>Caso o nosso orçamento seja aprovado e iniciemos uma parceria, precisamos que você se atente a algumas considerações importantes.</p>
-<label>Nós criaremos um grupo de WhatsApp com a Sarah (a chefe), o Fernando (do financeiro), você e quem mais estiver envolvido com o projeto por parte da empresa contratante. Nesse grupo, você poderá tirar dúvidas, acompanhar o andamento do projeto e se comunicar conosco.</label>
+<label>Nós criaremos um grupo de WhatsApp com a equipe do Projetos by Sarah, você e quem mais estiver envolvido com o projeto por parte da empresa contratante. Nesse grupo, você poderá tirar dúvidas, acompanhar o andamento do projeto e se comunicar conosco.</label>
 <div class="radio-group">
 <label><input type="radio" name="Grupo de WhatsApp" value="Estou de acordo" /> Estou de acordo</label>
 <label><input type="radio" name="Grupo de WhatsApp" value="Não estou de acordo" /> Não estou de acordo</label>
@@ -170,7 +172,6 @@ button, .button { background-color: #ff914d !important; color: #ffffff !importan
 // Preencher com DDD + número, só dígitos, ex.: 5543999999999
 // Enquanto estiver vazio, o envio mostra o resumo para copiar.
 var WHATSAPP_NUMERO = '5543991698188';
-});
 document.getElementById('form-orcamento').addEventListener('submit', function(e){
   e.preventDefault();
   var dados = new FormData(e.target);

@@ -8,6 +8,8 @@
 	<link rel="stylesheet" href="assets/css/main.css" />
 
 	<style>
+		html { scroll-behavior: smooth; }
+		section { scroll-margin-top: 1.5em; }
 
 		#header .icons li a {
     color: #ffffff !important; /* Ícones brancos */
@@ -23,7 +25,7 @@
         color: #ff914d !important;
         font-weight: 800 !important; /* Deixa a letra mais grossa */
         text-transform: uppercase;   /* Deixa em letras maiúsculas */
-        letter-spacing: 2px;         /* Espaçamento entre letras elegante */F@med
+        letter-spacing: 2px;         /* Espaçamento entre letras elegante */
         border-bottom: solid 3px #ff914d; /* Linha de destaque abaixo do título */
         display: inline-block;
         margin-bottom: 1.5em !important;
@@ -55,8 +57,11 @@
     /* 2. Remove a cor de fundo preta/escura que "vaza" pela imagem */
     #header {
         background-color: transparent !important;
-        background-image: url("images/overlay.png"), url("images/bg.png") !important; /* Mantém suas imagens */
-        background-size: auto, cover !important;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.10' stroke-width='1.5'%3E%3Cpath d='M0 40 H80 L110 70 H240'/%3E%3Cpath d='M0 200 H60 L90 170 H160 L190 200 H240'/%3E%3Cpath d='M200 0 V60 L170 90 V240'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.14'%3E%3Ccircle cx='110' cy='70' r='4'/%3E%3Ccircle cx='90' cy='170' r='4'/%3E%3Ccircle cx='170' cy='90' r='4'/%3E%3C/g%3E%3C/svg%3E"), linear-gradient(165deg, #241a13 0%, #3a2417 48%, #ff914d 135%) !important;
+        background-size: 240px 240px, cover !important;
+        background-position: top left, center center !important;
+        background-repeat: repeat, no-repeat !important;
+        background-attachment: scroll !important;
     }
 
     /* 3. Garante que as cores do texto não sumam se o fundo ficar muito claro */
@@ -347,7 +352,6 @@
 		</section>
 
 		<section id="two">
-			<section id="two">
 			<h2>Portfólio</h2>
 			
 			<div class="horizontal-scroll-container">
@@ -474,7 +478,6 @@
 		</section>
 		
 			<section id="three">
-   <section id="three">
     <h2>Meus Serviços</h2>
 
     <div class="horizontal-scroll-container">
