@@ -39,9 +39,14 @@ button, .button { background-color: #ff914d !important; color: #ffffff !importan
 <p>Nos vemos em breve :)</p>
 <p><strong>Agenda aberta para projetos com início no ano que vem.</strong> Meus projetos são de P&amp;D, e um projeto completo, com todas as etapas dos serviços, pode durar até 1 ano. Vou avaliar cada proposta e entrar em contato com os projetos selecionados para o próximo ano.</p>
 <p>Este é o formulário de <strong>Mentoria Online / Consultoria de Projeto</strong>. Para desenvolvimento de um projeto completo, use o <a href="orcamento.html" target="_blank">formulário de Orçamento de Projeto</a>.</p>
-<p>Ao enviar, suas respostas vão para o meu WhatsApp.</p>
+<p>Ao enviar, suas respostas vão por e-mail para a equipe do Projetos by Sarah. Você não precisa abrir o WhatsApp para enviar.</p>
 
-<form id="form-mentoria">
+<form id="form-mentoria" action="https://formsubmit.co/projetosbysarah@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="Nova mentoria / consultoria — Projetos by Sarah" />
+<input type="hidden" name="_template" value="table" />
+<input type="hidden" name="_captcha" value="false" />
+<input type="hidden" name="_cc" value="ramossarah432@gmail.com" />
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
 <fieldset>
 <legend>Seus dados</legend>
 <label for="q01">Qual é o seu nome?</label>
@@ -140,25 +145,31 @@ button, .button { background-color: #ff914d !important; color: #ffffff !importan
 <div id="resumo"></div>
 
 <script>
-// Número de WhatsApp da Sarah para receber as respostas do formulário.
-// Preencher com DDD + número, só dígitos, ex.: 5543999999999
-// Enquanto estiver vazio, o envio mostra o resumo para copiar.
-var WHATSAPP_NUMERO = '5543991698188';
 document.getElementById('form-mentoria').addEventListener('submit', function(e){
   e.preventDefault();
-  var dados = new FormData(e.target);
-  var linhas = [];
-  dados.forEach(function(valor, chave){ linhas.push(chave + ': ' + valor); });
-  var texto = 'Nova mentoria / consultoria — Projetos by Sarah\n\n' + linhas.join('\n');
-  if (WHATSAPP_NUMERO) {
-    window.open('https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(texto), '_blank');
-  }
+  var form = e.target;
+  var botao = form.querySelector('button[type="submit"]');
   var resumo = document.getElementById('resumo');
-  resumo.style.display = 'block';
-  resumo.textContent = WHATSAPP_NUMERO
-    ? 'Obrigado! Suas respostas foram preparadas para enviar pelo WhatsApp.'
-    : 'Obrigado! Suas respostas:\n\n' + linhas.join('\n') + '\n\nO envio pelo WhatsApp ainda será ligado assim que o número for configurado.';
-  resumo.scrollIntoView();
+  botao.disabled = true;
+  botao.textContent = 'Enviando...';
+  fetch('https://formsubmit.co/ajax/projetosbysarah@gmail.com', {
+    method: 'POST',
+    headers: { 'Accept': 'application/json' },
+    body: new FormData(form)
+  }).then(function(resposta){
+    if (!resposta.ok) throw new Error('Falha no envio');
+    resumo.style.display = 'block';
+    resumo.textContent = 'Obrigado! Suas respostas foram enviadas por e-mail para a equipe do Projetos by Sarah. Em breve entraremos em contato.';
+    resumo.scrollIntoView();
+    form.reset();
+  }).catch(function(){
+    resumo.style.display = 'block';
+    resumo.textContent = 'Não consegui enviar agora. Tente novamente em alguns instantes ou fale com a gente no Instagram @sarah.rsantos.';
+    resumo.scrollIntoView();
+  }).finally(function(){
+    botao.disabled = false;
+    botao.textContent = 'Enviar';
+  });
 });
 </script>
 </body>
