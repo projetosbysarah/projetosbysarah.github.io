@@ -1,7 +1,7 @@
 <!DOCTYPE HTML>
 <html>
 <head>
-<title>Vamos conversar? — Projetos by Sarah</title>
+<title>Vamos conversar? — Orçamento de Projeto — Projetos by Sarah</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 <link rel="stylesheet" href="assets/css/main.css" />
@@ -14,6 +14,13 @@ label { display: block; font-weight: 700; margin: 1.2em 0 0.4em; }
 input[type="text"], input[type="email"], input[type="tel"], textarea, select { width: 100%; box-sizing: border-box; padding: 0.7em; border: 1px solid #ccc; border-radius: 8px; }
 textarea { min-height: 100px; }
 .radio-group label, .checkbox-group label { font-weight: 400; margin: 0.3em 0; }
+
+/* Corrige radios/checkboxes: o CSS do tema esconde esses inputs (opacity 0, z-index -1)
+   e espera o padrão input + label, mas o formulário usa input dentro do label.
+   Sem isto, as opções aparecem só como texto e não dá para clicar. */
+input[type="radio"], input[type="checkbox"] { -moz-appearance: auto !important; -webkit-appearance: auto !important; appearance: auto !important; display: inline-block !important; float: none !important; margin-right: 0.5em !important; opacity: 1 !important; width: auto !important; height: auto !important; min-width: 1.1em; min-height: 1.1em; z-index: auto !important; vertical-align: middle; cursor: pointer; accent-color: #ff914d; }
+.radio-group label, .checkbox-group label { padding-left: 0 !important; cursor: pointer; display: flex !important; align-items: flex-start; gap: 0.5em; }
+.radio-group label:before, .checkbox-group label:before { display: none !important; content: none !important; }
 button, .button { background-color: #ff914d !important; color: #ffffff !important; border: 2px solid #ff914d !important; border-radius: 12px; padding: 0.8em 1.5em; font-weight: bold; cursor: pointer; }
 #resumo { display: none; background: #fff3ec; border: 2px solid #ff914d; border-radius: 12px; padding: 1.5em; margin-top: 2em; white-space: pre-wrap; }
 .hidden { display: none; }
@@ -28,6 +35,8 @@ button, .button { background-color: #ff914d !important; color: #ffffff !importan
 <p>Nos vemos em breve :)</p>
 <p>@sarah.rsantos</p>
 <p><strong>Agenda aberta para projetos com início no ano que vem.</strong> Meus projetos são de P&amp;D, e um projeto completo, com todas as etapas dos serviços, pode durar até 1 ano. Vou avaliar cada proposta e entrar em contato com os projetos selecionados para o próximo ano.</p>
+<p>Este é o formulário de <strong>Desenvolvimento de Projeto</strong>. Para mentoria / consultoria, use o <a href="mentoria.html" target="_blank">formulário de Mentoria</a>.</p>
+<p>Este é o formulário de <strong>Desenvolvimento de Projeto</strong>. Para mentoria / consultoria, use o <a href="mentoria.html" target="_blank">formulário de Mentoria</a>.</p>
 <p>Ao enviar, suas respostas vão para o meu WhatsApp.</p>
 
 <form id="form-orcamento">
@@ -60,41 +69,9 @@ button, .button { background-color: #ff914d !important; color: #ffffff !importan
 </div>
 <label for="q08">Conte um pouco sobre a sua empresa. O que ela faz, quem ela atende, qual necessidade ela resolve, e qual é o seu diferencial?</label>
 <textarea id="q08" name="Conte um pouco sobre a sua empresa. O que ela faz, quem ela atende, qual necessidade ela resolve, e qual é o seu diferencial?"></textarea>
-<label>Qual produto você busca?</label>
-<div class="radio-group">
-<label><input type="radio" name="Qual produto você busca?" value="Consultoria de Projeto" /> Consultoria de Projeto</label>
-<label><input type="radio" name="Qual produto você busca?" value="Desenvolvimento de Projeto" /> Desenvolvimento de Projeto</label>
-</div>
 </fieldset>
 
-<fieldset id="secao-consultoria" class="hidden">
-<legend>Consultoria de Projeto</legend>
-<label for="q10">Fale um pouco mais sobre o seu projeto</label>
-<textarea id="q10" name="Fale um pouco mais sobre o seu projeto (Consultoria)"></textarea>
-<label for="q11">O que você espera alcançar ao contratar uma consultoria comigo?</label>
-<textarea id="q11" name="O que você espera alcançar ao contratar uma consultoria comigo?"></textarea>
-<label>Você teria interesse na consultoria de forma...</label>
-<div class="radio-group">
-<label><input type="radio" name="Você teria interesse na consultoria de forma..." value="Mensal" /> Mensal</label>
-<label><input type="radio" name="Você teria interesse na consultoria de forma..." value="Quinzenal" /> Quinzenal</label>
-<label><input type="radio" name="Você teria interesse na consultoria de forma..." value="Única" /> Única</label>
-</div>
-<label>Qual é o orçamento aproximado que você teria disponível para a consultoria?</label>
-<div class="radio-group">
-<label><input type="radio" name="Qual é o orçamento aproximado que você teria disponível para a consultoria?" value="Menos de R$500" /> Menos de R$500</label>
-<label><input type="radio" name="Qual é o orçamento aproximado que você teria disponível para a consultoria?" value="R$500-1000" /> R$500-1000</label>
-<label><input type="radio" name="Qual é o orçamento aproximado que você teria disponível para a consultoria?" value="Acima de R$1000" /> Acima de R$1000</label>
-</div>
-<label>Caso a contratação ocorra, em quanto tempo você gostaria de iniciar a sua consultoria?</label>
-<div class="radio-group">
-<label><input type="radio" name="Caso a contratação ocorra, em quanto tempo você gostaria de iniciar a sua consultoria?" value="Assim que possível" /> Assim que possível</label>
-<label><input type="radio" name="Caso a contratação ocorra, em quanto tempo você gostaria de iniciar a sua consultoria?" value="Em 1 semana" /> Em 1 semana</label>
-<label><input type="radio" name="Caso a contratação ocorra, em quanto tempo você gostaria de iniciar a sua consultoria?" value="Em 15 dias" /> Em 15 dias</label>
-<label><input type="radio" name="Caso a contratação ocorra, em quanto tempo você gostaria de iniciar a sua consultoria?" value="Estou apenas pesquisando preços" /> Estou apenas pesquisando preços</label>
-</div>
-</fieldset>
-
-<fieldset id="secao-desenvolvimento" class="hidden">
+<fieldset id="secao-desenvolvimento">
 <legend>Desenvolvimento de Projeto</legend>
 <label for="q15">Fale um pouco mais sobre o seu projeto</label>
 <textarea id="q15" name="Fale um pouco mais sobre o seu projeto (Desenvolvimento)"></textarea>
@@ -193,18 +170,13 @@ button, .button { background-color: #ff914d !important; color: #ffffff !importan
 // Preencher com DDD + número, só dígitos, ex.: 5543999999999
 // Enquanto estiver vazio, o envio mostra o resumo para copiar.
 var WHATSAPP_NUMERO = '5543991698188';
-document.querySelectorAll('input[name="Qual produto você busca?"]').forEach(function(el){
-  el.addEventListener('change', function(){
-    document.getElementById('secao-consultoria').classList.toggle('hidden', el.value !== 'Consultoria de Projeto');
-    document.getElementById('secao-desenvolvimento').classList.toggle('hidden', el.value !== 'Desenvolvimento de Projeto');
-  });
 });
 document.getElementById('form-orcamento').addEventListener('submit', function(e){
   e.preventDefault();
   var dados = new FormData(e.target);
   var linhas = [];
   dados.forEach(function(valor, chave){ linhas.push(chave + ': ' + valor); });
-  var texto = 'Novo orçamento — Projetos by Sarah\n\n' + linhas.join('\n');
+  var texto = 'Novo orçamento de projeto — Projetos by Sarah\n\n' + linhas.join('\n');
   if (WHATSAPP_NUMERO) {
     window.open('https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(texto), '_blank');
   }
