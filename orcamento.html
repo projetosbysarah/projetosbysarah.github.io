@@ -27,6 +27,7 @@ input[type="radio"], input[type="checkbox"] { -moz-appearance: auto !important; 
 button, .button { background-color: #ff914d !important; color: #ffffff !important; border: 2px solid #ff914d !important; border-radius: 12px; padding: 0.8em 1.5em; font-weight: bold; cursor: pointer; }
 #resumo { display: none; background: #fff3ec; border: 2px solid #ff914d; border-radius: 12px; padding: 1.5em; margin-top: 2em; white-space: pre-wrap; }
 .hidden { display: none; }
+.obs { font-size: 0.9em; color: #666666; font-weight: 400; margin: 0.2em 0 0.6em; }
 </style>
 </head>
 <body>
@@ -109,9 +110,10 @@ button, .button { background-color: #ff914d !important; color: #ffffff !importan
 <label><input type="radio" name="Você precisa que o projeto comece..." value="Em 15 dias" /> Em 15 dias</label>
 </div>
 <label>Você precisa que o projeto seja finalizado...</label>
+<p class="obs">Obs.: um projeto completo, com todas as etapas, leva no mínimo 6 meses. Prazos menores só são viáveis para uma etapa isolada, por exemplo, só o esquemático.</p>
 <div class="radio-group">
-<label><input type="radio" name="Você precisa que o projeto seja finalizado..." value="Em 1 a 2 meses" /> Em 1 a 2 meses</label>
-<label><input type="radio" name="Você precisa que o projeto seja finalizado..." value="Em 2 a 3 meses" /> Em 2 a 3 meses</label>
+<label><input type="radio" name="Você precisa que o projeto seja finalizado..." value="Em até 6 meses" /> Em até 6 meses</label>
+<label><input type="radio" name="Você precisa que o projeto seja finalizado..." value="Em até 1 ano" /> Em até 1 ano</label>
 <label><input type="radio" name="Você precisa que o projeto seja finalizado..." value="Não tenho um prazo pré-definido" /> Não tenho um prazo pré-definido</label>
 </div>
 <label for="q23">Existe algum evento, data comemorativa ou compromisso comercial que dite o prazo final deste projeto</label>
